@@ -28,7 +28,10 @@ def parse_report(report: str) -> tuple[Counter[str], int]:
 def lint() -> subprocess.CompletedProcess[str]:
     """Use the original tracked-file scope and the original OpenCV option."""
     tracked = subprocess.check_output(
-        ["git", "ls-files", "-z", "*.py", ":!tools/lib_ros_probe.py"]
+        [
+            "git", "ls-files", "-z", "*.py",
+            ":!tools/lib_ros_probe.py", ":!tools/check_pylint.py",
+        ]
     )
     files = [path.decode("utf-8") for path in tracked.split(b"\0") if path]
     if not files:

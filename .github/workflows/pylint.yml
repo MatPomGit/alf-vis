@@ -28,4 +28,5 @@ jobs:
         # OpenCV exposes members through a native extension rather than Python source.
         # Optional lib-ros probe has a separate lint job with its dependency installed.
         # The core application still supports Python 3.10; lib-ros requires >=3.11.
+        python -m pylint tools/check_pylint.py
         python tools/check_pylint.py
