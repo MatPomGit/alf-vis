@@ -1,15 +1,19 @@
 from __future__ import annotations
+
 import time
-from pathlib import Path
-from typing import Tuple, TypeVar
 from collections.abc import Callable
+from pathlib import Path
+from typing import ParamSpec, TypeVar
+
 import yaml
+
 from common.models import AppConfig, CameraCalibration
 
+P = ParamSpec("P")
 T = TypeVar("T")
 
 
-def timed_call(fn: Callable[..., T], *args, **kwargs) -> tuple[T, float]:
+def timed_call(fn: Callable[P, T], *args: P.args, **kwargs: P.kwargs) -> tuple[T, float]:
     start = time.perf_counter()
     result = fn(*args, **kwargs)
     elapsed_ms = (time.perf_counter() - start) * 1000.0

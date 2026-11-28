@@ -5,7 +5,6 @@ import csv
 import math
 import time
 from pathlib import Path
-from typing import Dict, Tuple
 
 from common.utils import ensure_dir, load_config
 from perception.state_machine import RobotPerceptionStateMachine
@@ -13,10 +12,10 @@ from perception.video_file_camera_service import VideoFileCameraService
 
 
 class OfflineRosNode:
-    def publish_snapshot(self, snapshot) -> None:
+    def publish_snapshot(self, snapshot: object) -> None:
         return None
 
-    def publish_point_cloud(self, snapshot) -> None:
+    def publish_point_cloud(self, snapshot: object) -> None:
         return None
 
 
@@ -38,7 +37,7 @@ def parse_args() -> argparse.Namespace:
 
 def _track_motion_metrics(
     prev_centroids: dict[int, tuple[float, float]],
-    current_centroids: dict[int, Tuple[float, float]],
+    current_centroids: dict[int, tuple[float, float]],
 ) -> dict[str, float]:
     shared_ids = set(prev_centroids).intersection(current_centroids)
     displacements: list[float] = []

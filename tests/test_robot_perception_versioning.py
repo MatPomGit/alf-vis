@@ -3,7 +3,6 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-
 # Dodajemy katalog projektu robot_perception do sys.path,
 # aby testy mogły importować moduły bez instalacji pakietu.
 ROBOT_PERCEPTION_ROOT = Path(__file__).resolve().parents[1] / "src" / "robot_perception"

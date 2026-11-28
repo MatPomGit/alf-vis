@@ -50,17 +50,6 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: pytest --cov=src/image_analysis --cov-report=term-missing
 
-      # Temporary diagnostic: emit safe Ruff edits for review, never commit from CI.
-      - name: Produce Ruff remediation patch
-        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && matrix.python-version == '3.11' }}
-        run: |
-          ruff check --fix-only src/ tests/
-          ruff format src/ tests/
-          echo RUFF_PATCH_BEGIN
-          git --no-pager diff --no-color -- src/ tests/
-          echo RUFF_PATCH_END
-          ruff check src/ tests/ --output-format=concise
-
   robot_perception_image_smoke:
     name: Robot perception image · build + smoke
     runs-on: ubuntu-latest

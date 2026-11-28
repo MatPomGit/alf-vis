@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import argparse
 from pathlib import Path
+
 from common.calibration import calibrate_camera_from_chessboard, save_camera_calibration
 
 

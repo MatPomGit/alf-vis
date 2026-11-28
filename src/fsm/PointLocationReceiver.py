@@ -9,6 +9,7 @@ from rclpy.node import Node
 
 class PointLocationReceiver(Node):
     """ROS 2 stamped point receiver."""
+
     def __init__(self) -> None:
         super().__init__("receive_point_location")
         self.subscription = self.create_subscription(

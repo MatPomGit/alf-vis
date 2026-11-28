@@ -6,7 +6,7 @@ import threading
 import time
 from dataclasses import asdict, dataclass, field
 from enum import Enum, auto
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 # ============================================================
 # ENUM STANÓW
@@ -47,8 +47,8 @@ class TrackedObject:
 class PerceptionContext:
     frame_id: int = 0
     timestamp: float = 0.0
-    image: Any | None = None
-    roi: Tuple[int, int, int, int] | None = None
+    image: object = None
+    roi: tuple[int, int, int, int] | None = None
 
     visual_markers: list[dict[str, Any]] = field(default_factory=list)
     human_detected: bool = False
@@ -76,38 +76,38 @@ class PerceptionContext:
 
 
 class ActiveVisionModule:
-    def find_relevant_roi(self, image: Any) -> tuple[int, int, int, int]:
+    def find_relevant_roi(self, image: object) -> tuple[int, int, int, int]:
         # TODO: rzeczywista implementacja active vision
         # np. saliency map, gaze policy, region proposal, task-guided ROI
         return (100, 100, 300, 300)
 
 
 class VisualMarkerDetector:
-    def detect(self, image: Any, roi: tuple[int, int, int, int] | None) -> List[Dict[str, Any]]:
+    def detect(self, image: object, roi: tuple[int, int, int, int] | None) -> list[dict[str, Any]]:
         # TODO: detekcja markerów ArUco / AprilTag / QR
         return [{"id": 1, "type": "aruco", "pose": {"x": 1.2, "y": 0.4, "z": 0.0}}]
 
 
 class HumanDetector:
-    def detect(self, image: Any) -> bool:
+    def detect(self, image: object) -> bool:
         # TODO: detekcja człowieka
         return False
 
 
 class ObstacleDetector:
-    def detect(self, image: Any) -> bool:
+    def detect(self, image: object) -> bool:
         # TODO: detekcja przeszkód do ominięcia
         return True
 
 
 class NewObjectDetector:
-    def detect(self, image: Any, tracked_objects: list[TrackedObject]) -> list[Dict[str, Any]]:
+    def detect(self, image: object, tracked_objects: list[TrackedObject]) -> list[dict[str, Any]]:
         # TODO: detekcja nowych obiektów
         return [{"label": "box", "bbox": (220, 180, 80, 60), "confidence": 0.92}]
 
 
 class KalmanTracker:
-    def update(self, tracked_objects: list[TrackedObject], image: Any) -> list[TrackedObject]:
+    def update(self, tracked_objects: list[TrackedObject], image: object) -> list[TrackedObject]:
         # TODO: rzeczywisty update filtru Kalmana dla śledzonych obiektów
         updated = []
         for obj in tracked_objects:
@@ -136,8 +136,8 @@ class PathDeviationChecker:
 
 class SlamModule:
     def update(
-        self, image: Any, visual_markers: list[Dict[str, Any]]
-    ) -> tuple[Dict[str, float], str]:
+        self, image: object, visual_markers: list[dict[str, Any]]
+    ) -> tuple[dict[str, float], str]:
         # TODO: aktualizacja SLAM
         pose = {"x": 2.4, "y": 0.1, "theta": 0.03}
         status = "UPDATED"
@@ -212,7 +212,7 @@ class RobotPerceptionStateMachine:
         self.ros2_publisher.stop()
         self.ros2_publisher.join(timeout=1.0)
 
-    def set_input_image(self, image: Any, frame_id: int) -> None:
+    def set_input_image(self, image: object, frame_id: int) -> None:
         self.context.image = image
         self.context.frame_id = frame_id
         self.context.timestamp = time.time()

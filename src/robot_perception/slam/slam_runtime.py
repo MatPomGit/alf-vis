@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 from common.models import AppConfig
+
 from slam.console import info
 from slam.ros2_node import SlamRosNode
 from slam.rtabmap_ros_bridge import RTABMapRosBridge
@@ -22,6 +24,8 @@ class SlamRuntime:
     def step(self) -> None:
         status = self.bridge.get_status()
         info(
-            f"Stan RTAB-Map: initialized={status.initialized}, map_point_count={status.map_point_count}, camera_to_map_available={status.camera_to_map_available}"
+            f"Stan RTAB-Map: initialized={status.initialized}, "
+            f"map_point_count={status.map_point_count}, "
+            f"camera_to_map_available={status.camera_to_map_available}"
         )
         self.node.publish_status(status)

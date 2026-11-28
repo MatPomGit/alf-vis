@@ -2,7 +2,6 @@
 
 """ROS 2 object position publisher."""
 
-
 import rclpy
 from geometry_msgs.msg import Point
 from rclpy.node import Node
@@ -10,6 +9,7 @@ from rclpy.node import Node
 
 class PositionPublisher(Node):
     """ROS 2 object position publisher."""
+
     def __init__(self) -> None:
         super().__init__("position_publisher")
 

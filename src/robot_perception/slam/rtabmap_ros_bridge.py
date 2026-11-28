@@ -52,17 +52,17 @@ class RTABMapRosBridge:
         else:
             warn("Brak rtabmap_msgs/Info")
 
-    def _on_odom_info(self, msg) -> None:
+    def _on_odom_info(self, msg: OdomInfo) -> None:
         self.last_odom_lost = bool(msg.lost)
         self.last_inliers = int(msg.inliers)
         self.last_matches = int(msg.matches)
         self.initialized = True
 
-    def _on_map_data(self, msg) -> None:
+    def _on_map_data(self, msg: MapData) -> None:
         self.last_map_point_count = len(msg.nodes)
         self.initialized = True
 
-    def _on_info(self, msg) -> None:
+    def _on_info(self, msg: Info) -> None:
         self.last_localization_id = int(getattr(msg, "proximity_detection_id", 0))
         self.last_loop_closure_id = int(getattr(msg, "loop_closure_id", 0))
         self.initialized = True

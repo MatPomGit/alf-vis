@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ENVIRONMENT_FILE = PROJECT_ROOT / "environment.yml"
 REQUIREMENTS_FILE = PROJECT_ROOT / "requirements.txt"

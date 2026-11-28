@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import List, Optional
-
 import cv2
 import numpy as np
 from common.models import ROI, CameraCalibration, Pose3D, VisualMarker
@@ -34,7 +32,8 @@ class VisualMarkerService:
         )
         self.qr_detector = cv2.QRCodeDetector()
         info(
-            f"Zainicjalizowano markery: AprilTag={apriltag_enabled}, CCTag={cctag_enabled}, QR={qr_enabled}"
+            f"Zainicjalizowano markery: AprilTag={apriltag_enabled}, "
+            f"CCTag={cctag_enabled}, QR={qr_enabled}"
         )
 
     @staticmethod
@@ -70,7 +69,7 @@ class VisualMarkerService:
         self, image_points: np.ndarray, calibration: CameraCalibration, marker_size_m: float
     ) -> tuple[
         Pose3D | None,
-        Optional[list[float]],
+        list[float] | None,
         list[float] | None,
         float | None,
         str | None,
@@ -112,7 +111,7 @@ class VisualMarkerService:
 
     def _detect_apriltag(
         self, frame_bgr: np.ndarray, calibration: CameraCalibration, roi: ROI | None
-    ) -> List[VisualMarker]:
+    ) -> list[VisualMarker]:
         markers = []
         if not self.apriltag_enabled:
             return markers
@@ -151,7 +150,7 @@ class VisualMarkerService:
 
     def _detect_qr(
         self, frame_bgr: np.ndarray, calibration: CameraCalibration, roi: ROI | None
-    ) -> List[VisualMarker]:
+    ) -> list[VisualMarker]:
         markers = []
         if not self.qr_enabled:
             return markers

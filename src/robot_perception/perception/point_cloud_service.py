@@ -1,10 +1,12 @@
 from __future__ import annotations
+
 from pathlib import Path
-from typing import Optional
+
 import numpy as np
 import open3d as o3d
 from common.models import CameraCalibration, PointCloudData, Pose3D
 from common.utils import ensure_dir
+
 from perception.console import info, warn
 
 
@@ -31,14 +33,14 @@ class PointCloudService:
             depth_trunc=depth_trunc_m,
             convert_rgb_to_intensity=False,
         )
-        K = np.array(calibration.camera_matrix, dtype=float)
+        camera_matrix = np.array(calibration.camera_matrix, dtype=float)
         intrinsic = o3d.camera.PinholeCameraIntrinsic(
             width=calibration.image_width,
             height=calibration.image_height,
-            fx=float(K[0, 0]),
-            fy=float(K[1, 1]),
-            cx=float(K[0, 2]),
-            cy=float(K[1, 2]),
+            fx=float(camera_matrix[0, 0]),
+            fy=float(camera_matrix[1, 1]),
+            cx=float(camera_matrix[0, 2]),
+            cy=float(camera_matrix[1, 2]),
         )
         pc = o3d.geometry.PointCloud.create_from_rgbd_image(rgbd, intrinsic)
         points = np.asarray(pc.points)
@@ -55,9 +57,9 @@ class PointCloudService:
         gray = np.mean(color_bgr, axis=2)
         h, w = gray.shape
         step = max(4, min(h, w) // 80)
-        K = np.array(calibration.camera_matrix, dtype=float)
-        fx, fy = float(K[0, 0]), float(K[1, 1])
-        cx, cy = float(K[0, 2]), float(K[1, 2])
+        camera_matrix = np.array(calibration.camera_matrix, dtype=float)
+        fx, fy = float(camera_matrix[0, 0]), float(camera_matrix[1, 1])
+        cx, cy = float(camera_matrix[0, 2]), float(camera_matrix[1, 2])
         points = []
         colors = []
         for v in range(0, h, step):
@@ -109,10 +111,10 @@ class PointCloudService:
         ry = np.array([[cp, 0, sp], [0, 1, 0], [-sp, 0, cp]], dtype=float)
         rz = np.array([[cyaw, -syaw, 0], [syaw, cyaw, 0], [0, 0, 1]], dtype=float)
         rotation = rz @ ry @ rx
-        T = np.eye(4, dtype=float)
-        T[:3, :3] = rotation
-        T[:3, 3] = np.array([cx, cy, cz], dtype=float)
-        pc.transform(T)
+        transform = np.eye(4, dtype=float)
+        transform[:3, :3] = rotation
+        transform[:3, 3] = np.array([cx, cy, cz], dtype=float)
+        pc.transform(transform)
         points = np.asarray(pc.points)
         colors = np.asarray(pc.colors) if pc.has_colors() else np.empty((0, 3))
         return PointCloudData(

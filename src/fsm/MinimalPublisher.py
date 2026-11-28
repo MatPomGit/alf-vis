@@ -7,6 +7,7 @@ from tutorial_interfaces.msg import Num  # CHANGE
 
 class MinimalPublisher(Node):
     """ROS 2 numeric message publisher."""
+
     def __init__(self) -> None:
         super().__init__("minimal_publisher")
         self.publisher_ = self.create_publisher(Num, "topic", 10)  # CHANGE

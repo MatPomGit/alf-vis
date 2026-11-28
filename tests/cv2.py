@@ -166,21 +166,21 @@ def putText(image: np.ndarray, *_: Any, **__: Any) -> np.ndarray:  # noqa: N802
     return image
 
 
-def arrowedLine(
+def arrowedLine(  # noqa: N802
     image: np.ndarray,
     pt1: tuple[int, int],
     pt2: tuple[int, int],
     color: tuple[int, int, int],
     thickness: int,
-    tipLength: float = 0.1,
+    tipLength: float = 0.1,  # noqa: N803
 ) -> np.ndarray:
     x1, y1 = pt1
     x2, y2 = pt2
     n = max(abs(x2 - x1), abs(y2 - y1), 1)
     for i in range(n + 1):
         t = i / n
-        x = int(round(x1 + (x2 - x1) * t))
-        y = int(round(y1 + (y2 - y1) * t))
+        x = round(x1 + (x2 - x1) * t)
+        y = round(y1 + (y2 - y1) * t)
         if 0 <= y < image.shape[0] and 0 <= x < image.shape[1]:
             image[
                 max(0, y - thickness + 1) : y + thickness,
@@ -224,7 +224,7 @@ def cornerSubPix(image: np.ndarray, corners: np.ndarray, *_: Any) -> np.ndarray:
     return corners
 
 
-def calibrateCamera(
+def calibrateCamera(  # noqa: N802
     obj_points: list[np.ndarray],
     img_points: list[np.ndarray],
     image_size: tuple[int, int],
@@ -251,12 +251,12 @@ def Rodrigues(src: np.ndarray) -> tuple[np.ndarray, np.ndarray]:  # noqa: N802
         return np.eye(3, dtype=np.float64), np.zeros((9, 3), dtype=np.float64)
     k = vec / theta
     kx, ky, kz = k
-    K = np.array([[0, -kz, ky], [kz, 0, -kx], [-ky, kx, 0]], dtype=np.float64)
-    r = np.eye(3) + np.sin(theta) * K + (1 - np.cos(theta)) * (K @ K)
+    skew = np.array([[0, -kz, ky], [kz, 0, -kx], [-ky, kx, 0]], dtype=np.float64)
+    r = np.eye(3) + np.sin(theta) * skew + (1 - np.cos(theta)) * (skew @ skew)
     return r, np.zeros((9, 3), dtype=np.float64)
 
 
-def solvePnP(
+def solvePnP(  # noqa: N802
     object_points: np.ndarray,
     image_points: np.ndarray,
     camera_matrix: np.ndarray,
@@ -274,7 +274,7 @@ def solvePnP(
     return True, rvec, tvec
 
 
-def projectPoints(
+def projectPoints(  # noqa: N802
     object_points: np.ndarray,
     rvec: np.ndarray,
     tvec: np.ndarray,

@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Dict, List, Tuple
+
 import numpy as np
 from common.models import DetectedObject, TrackedObject
 
@@ -34,21 +34,21 @@ class SimpleKalmanTrackerService:
 
     def _predict(self, object_id: int) -> None:
         x = self._states[object_id]
-        P = self._covariances[object_id]
+        covariance = self._covariances[object_id]
         self._states[object_id] = self.F @ x
-        self._covariances[object_id] = self.F @ P @ self.F.T + self.Q
+        self._covariances[object_id] = self.F @ covariance @ self.F.T + self.Q
 
     def _update(self, object_id: int, measurement_xy: tuple[float, float]) -> None:
         z = np.array([[measurement_xy[0]], [measurement_xy[1]]], dtype=float)
         x = self._states[object_id].reshape(4, 1)
-        P = self._covariances[object_id]
+        covariance = self._covariances[object_id]
         y = z - self.H @ x
-        S = self.H @ P @ self.H.T + self.R
-        K = P @ self.H.T @ np.linalg.inv(S)
-        x = x + K @ y
-        P = (np.eye(4) - K @ self.H) @ P
+        innovation_cov = self.H @ covariance @ self.H.T + self.R
+        gain = covariance @ self.H.T @ np.linalg.inv(innovation_cov)
+        x = x + gain @ y
+        covariance = (np.eye(4) - gain @ self.H) @ covariance
         self._states[object_id] = x.flatten()
-        self._covariances[object_id] = P
+        self._covariances[object_id] = covariance
 
     def update_tracks(
         self,

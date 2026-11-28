@@ -9,7 +9,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from enum import Enum, auto
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent
 MODULES_DIR = BASE_DIR / "modules"
@@ -59,7 +59,7 @@ class PerceptionContext:
     slam_map_status: str = "UNKNOWN"
 
     roi: tuple[int, int, int, int] | None = None
-    visual_markers: list[Dict[str, Any]] = field(default_factory=list)
+    visual_markers: list[dict[str, Any]] = field(default_factory=list)
     human_detected: bool = False
     obstacle_detected: bool = False
     new_objects: list[dict[str, Any]] = field(default_factory=list)

@@ -4,10 +4,10 @@ import argparse
 
 
 class OfflineRosNode:
-    def publish_snapshot(self, snapshot) -> None:
+    def publish_snapshot(self, snapshot: object) -> None:
         return None
 
-    def publish_point_cloud(self, snapshot) -> None:
+    def publish_point_cloud(self, snapshot: object) -> None:
         return None
 
 
