@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Optional
 
 import cv2
 import numpy as np
@@ -27,13 +26,14 @@ class LightTargetService:
             else "hsv=off"
         )
         info(
-            f"Zainicjalizowano detekcję jasnej plamy (threshold={self.threshold}, min_area={self.min_area_px:.1f}px, {color_filter_status})."
+            f"Zainicjalizowano detekcję jasnej plamy (threshold={self.threshold}, "
+            f"min_area={self.min_area_px:.1f}px, {color_filter_status})."
         )
 
     @staticmethod
     def _normalize_hsv_bounds(
         hsv_lower: Sequence[int] | None, hsv_upper: Sequence[int] | None
-    ) -> tuple[np.ndarray | None, Optional[np.ndarray]]:
+    ) -> tuple[np.ndarray | None, np.ndarray | None]:
         if hsv_lower is None or hsv_upper is None:
             return None, None
         if len(hsv_lower) != 3 or len(hsv_upper) != 3:

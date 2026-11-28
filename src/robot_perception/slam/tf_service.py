@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Optional
-
 import tf2_ros
 from common.models import Pose3D
 from rclpy.duration import Duration

@@ -11,6 +11,7 @@ from rclpy.node import Node
 
 class PointLocationSender(Node):
     """ROS 2 stamped point publisher."""
+
     def __init__(self) -> None:
         super().__init__("send_point_location")  # Initializes ROS2 node with unique name
         self.publisher_ = self.create_publisher(

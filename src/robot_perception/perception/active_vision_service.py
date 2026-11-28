@@ -6,6 +6,7 @@ from typing import ClassVar
 import cv2
 import numpy as np
 from common.models import ROI
+
 from perception.console import info, warn
 
 

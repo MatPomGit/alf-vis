@@ -1,14 +1,19 @@
 from __future__ import annotations
+
 import time
 import traceback
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from common.enums import PerceptionState
 from common.models import AppConfig, DetectedObject, PerceptionSnapshot
 from common.utils import timed_call
+from slam.rtabmap_ros_bridge import RTABMapRosBridge
+from slam.tf_service import TfService
+
 from perception.active_vision_service import ActiveVisionService
 from perception.camera_calibration_service import CameraCalibrationService
 from perception.camera_service import CameraService
-from perception.console import info, warn, error
+from perception.console import error, info, warn
 from perception.kalman_tracker_service import SimpleKalmanTrackerService
 from perception.light_target_service import LightTargetService
 from perception.novelty_service import NoveltyService
@@ -18,8 +23,6 @@ from perception.rgbd_service import RGBDService
 from perception.ros2_node import PerceptionRosNode
 from perception.visual_marker_service import VisualMarkerService
 from perception.yolo_service import YoloService
-from slam.rtabmap_ros_bridge import RTABMapRosBridge
-from slam.tf_service import TfService
 
 
 class RobotPerceptionStateMachine:
@@ -35,7 +38,7 @@ class RobotPerceptionStateMachine:
         self.selected_source = selected_source
         self.state = PerceptionState.IDLE
         self.snapshot = PerceptionSnapshot(camera_id=config.camera_id)
-        self.last_module_inputs: dict[str, Dict[str, Any]] = {}
+        self.last_module_inputs: dict[str, dict[str, Any]] = {}
         self.camera_service = camera_service or CameraService(
             config.camera_id, config.camera_width, config.camera_height, config.output_dir
         )
@@ -83,7 +86,7 @@ class RobotPerceptionStateMachine:
     def _record_time(self, name: str, value_ms: float) -> None:
         self.snapshot.processing_times_ms[name] = value_ms
 
-    def _remember_inputs(self, module_name: str, **kwargs: Any) -> None:
+    def _remember_inputs(self, module_name: str, **kwargs: object) -> None:
         self.last_module_inputs[module_name] = kwargs
 
     def get_debug_view(self) -> dict[str, Any]:

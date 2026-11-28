@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from common.models import CameraCalibration
 from common.utils import load_camera_calibration
 

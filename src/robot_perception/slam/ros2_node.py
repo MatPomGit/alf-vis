@@ -1,7 +1,9 @@
 from __future__ import annotations
+
+from common.models import AppConfig, SlamStatus
 from rclpy.node import Node
 from std_msgs.msg import String
-from common.models import AppConfig, SlamStatus
+
 from slam.console import info
 
 

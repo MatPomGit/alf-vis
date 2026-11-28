@@ -1,11 +1,9 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Tuple
 
 import cv2
 import numpy as np
-
 from common.models import ImageMeta
 from common.utils import ensure_dir
 
@@ -22,7 +20,7 @@ class VideoFileCameraService:
         if not self.cap.isOpened():
             raise RuntimeError(f"Nie udało się otworzyć pliku wideo: {self.video_path}")
 
-    def capture(self, frame_id: int) -> Tuple[np.ndarray, str, ImageMeta]:
+    def capture(self, frame_id: int) -> tuple[np.ndarray, str, ImageMeta]:
         ok, frame = self.cap.read()
         if not ok or frame is None:
             if self.loop:

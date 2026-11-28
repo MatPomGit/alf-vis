@@ -9,6 +9,7 @@ from tutorial_interfaces.srv import AddThreeInts  # CHANGE
 
 class MinimalClientAsync(Node):
     """ROS 2 asynchronous service client."""
+
     def __init__(self) -> None:
         super().__init__("minimal_client_async")
         self.cli = self.create_client(AddThreeInts, "add_three_ints")  # CHANGE

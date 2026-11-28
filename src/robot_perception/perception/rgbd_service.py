@@ -1,10 +1,12 @@
 from __future__ import annotations
+
 from pathlib import Path
-from typing import Tuple
+
 import cv2
 import numpy as np
 from common.models import DepthMeta
 from common.utils import ensure_dir
+
 from perception.console import info, warn
 
 
@@ -19,7 +21,8 @@ class RGBDService:
             info(f"Źródło depth zostało otwarte poprawnie (ID={depth_camera_id}).")
         else:
             warn(
-                f"Nie udało się otworzyć źródła depth o ID={depth_camera_id}. System może przejść do trybu RGB-only."
+                f"Nie udało się otworzyć źródła depth o ID={depth_camera_id}. "
+                "System może przejść do trybu RGB-only."
             )
         self._kalman_initialized = False
         self._depth_state = None
